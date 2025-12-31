@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список дел</title>
+    <!-- Подключаем jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+        
+        li {
+            padding: 12px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .even {
+            background-color: #f0f0f0;
+        }
+        
+        .odd {
+            background-color: white;
+        }
+        
+        button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background-color: #45a049;
+        }
+        
+        button:disabled {
+            background-color: #999;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="title">Мой список дел</h1>
+    
+    <ul id="todo-list">
+        <li>Изучить HTML</li>
+        <li>Изучить CSS</li>
+        <li>Изучить JavaScript</li>
+        <li>Сделать проект</li>
+    </ul>
+    
+    <button id="action-btn">Выполнить задачи</button>
+
+    <script>
+        $(document).ready(function() {
+
+            $('#action-btn').click(function() {
+                
+                $('#title').text('Обновленный список дел');
+                
+                $('#todo-list li').each(function(index) {
+                    $(this).removeClass('even odd');
+                    
+                    if ((index + 1) % 2 === 0) {
+                        $(this).addClass('even');
+                    } else {
+                        $(this).addClass('odd');
+                    }
+                });
+
+                $('<li>').text('Изучить jQuery').appendTo('#todo-list');
+                
+                $(this)
+                    .prop('disabled', true)
+                    .text('Готово!');
+            });
+            
+            $(document).on('click', '#todo-list li', function() {
+                $(this).css({
+                    'text-decoration': 'line-through',
+                    'opacity': '0.6'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
